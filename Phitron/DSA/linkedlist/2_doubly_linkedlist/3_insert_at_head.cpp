@@ -11,8 +11,8 @@ class Node
         Node(int val)
         {
             this->val = val;
-            this->next = next;
-            this->prev = prev;
+            this->next = NULL;
+            this->prev = NULL;
         }
 };
 

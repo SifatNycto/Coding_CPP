@@ -65,3 +65,110 @@ void sort_linkedlist(Node* head)
 | Delete at Head | O(N) | O(1) | O(1) |
 | Delete at Tail | O(1) | O(N) | O(1) |
 | Delete at any Position | O(N) | O(N) | O(N) |
+
+---
+
+# Taking Input || Reading List
+```cpp
+void read_list(Node* &head, Node* &tail)
+{
+    int val;
+    while(true)
+    {
+        cin >> val;
+        if (val == -1) break;
+
+        insert_at_tail(head, tail, val);
+    }
+}
+```
+
+---
+
+# Print Linkedlist
+```cpp
+void print_linkedlist(Node* head)
+{
+    Node* temp = head;
+    cout << "head";
+    while (temp != NULL)
+    {
+        cout << " -> " << temp->val;
+        temp = temp->next;
+    }
+}
+```
+
+---
+# Free the Memory
+```cpp
+void free_list(Node* head)
+{
+    while (head != NULL)
+    {
+        Node* nxt = head->next;
+        delete head;
+        head = nxt;
+    }
+}
+```
+
+---
+
+# Delete at any position 
+```cpp
+void delete_at_any_position(Node* &head, Node* &tail, int index)
+{
+    if (head == NULL || index < 0) return;
+
+    if (index == 0)
+    {
+        Node* deleteNode = head;
+        head = head->next;
+        if (head == NULL) tail = NULL;
+        delete deleteNode;
+        return;
+    }
+
+    Node* temp = head;
+    for (int i = 0; i < index - 1 && temp->next != NULL; i++)
+    {
+        temp = temp->next;
+    }
+
+    if (temp->next == NULL) return;
+
+    Node* deleteNode = temp->next;
+    temp->next = deleteNode->next;
+    if (temp->next == NULL) tail = temp;
+    delete deleteNode;
+}
+```
+> another one
+```cpp
+void delete_from_any_pos(Node* &head,Node* &tail,int pos){ //O(N)
+    if(head==NULL){
+        return;
+    }
+    if(pos == 0){
+        delete_at_head(head,tail);
+        return;
+    }
+    Node * tmp = head;
+    for(int i = 1; i < pos; i++){
+        if(tmp->next == NULL){
+            return;
+        }
+        tmp = tmp->next;
+    }
+    if(tmp->next == NULL){
+         return;
+    }
+    Node* deleteNode = tmp->next;
+    tmp->next = tmp->next->next;
+    if(deleteNode == tail){
+        tail = tmp;
+    }
+    delete deleteNode;
+}
+```

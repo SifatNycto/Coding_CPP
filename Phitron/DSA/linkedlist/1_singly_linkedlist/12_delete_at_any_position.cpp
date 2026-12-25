@@ -38,16 +38,44 @@ void insert_at_tail(Node* &head, Node* &tail, int val)
     tail = tail->next;
 }
 
-void delete_at_any_position(Node* &head, int index)
+// void delete_at_any_position(Node* &head, int index)
+// {
+//     Node* temp = head;
+//     for (int i = 0; i < index-1; i++)
+//     {
+//         temp = temp->next;
+//     }   
+//     Node* deleteNode = temp->next;
+//     // temp->next = temp->next->next;
+//     temp->next = deleteNode->next;
+//     delete deleteNode;
+// }
+
+
+void delete_at_any_position(Node* &head, Node* &tail, int index)
 {
+    if (head == NULL || index < 0) return;
+
+    if (index == 0)
+    {
+        Node* deleteNode = head;
+        head = head->next;
+        if (head == NULL) tail = NULL;
+        delete deleteNode;
+        return;
+    }
+
     Node* temp = head;
-    for (int i = 0; i < index-1; i++)
+    for (int i = 0; i < index - 1 && temp->next != NULL; i++)
     {
         temp = temp->next;
-    }   
+    }
+
+    if (temp->next == NULL) return;
+
     Node* deleteNode = temp->next;
-    // temp->next = temp->next->next;
     temp->next = deleteNode->next;
+    if (temp->next == NULL) tail = temp;
     delete deleteNode;
 }
 
@@ -69,7 +97,7 @@ int main()
 
     cout << endl;
 
-    delete_at_any_position(head, 2);
+    delete_at_any_position(head, tail, 2);
 
     cout << endl;
 
@@ -77,7 +105,7 @@ int main()
 
     cout << endl;
 
-    delete_at_any_position(head, 1);
+    delete_at_any_position(head, tail, 1);
 
     cout << endl;
 
